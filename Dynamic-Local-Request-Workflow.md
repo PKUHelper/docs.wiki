@@ -13,7 +13,7 @@ GET services/ipgw/get_request
 sample response payload: (connect)
 ```json
 {
-  "url": "https://its.pku.edu.cn/cas/ITSClient",
+  "url": "https://example.com/foo",
   "method": "POST",
   "headers": 
   [
