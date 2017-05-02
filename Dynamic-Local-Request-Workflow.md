@@ -6,7 +6,7 @@ Firstly, get request instruction from our server.
 ```
 GET services/ipgw/get_request
 
-- (required) command: (i.e. connect|disconnect|disconnect_all|get_connections|disconnect_specifically)
+- (required) command: (i.e. connect|disconnect|disconnect_all|get_connections|disconnect_ip)
 - (optional) step: ()
 ```
 
@@ -16,30 +16,30 @@ sample response payload: (connect)
   "url": "https://example.com/foo",
   "method": "POST",
   "headers": 
-  [
-    "Accept:text/html",
-    "User-Agent:IPGWiOS1.2_"
-  ],
+  {
+    "Accept": "text/html",
+    "User-Agent": "IPGWiOS1.2_"
+  },
   "parameters":
-  [
-    "app:IPGWiOS1.2",
-    "cmd:open",
-    "iprange:free",
-    "username:{user_id}",
-    "password:{password}"
-  ]
+  {
+    "app": "IPGWiOS1.2",
+    "cmd": "open",
+    "iprange": "free",
+    "username": "{user_id}",
+    "password": "{password}"
+  }
 }
 ```
 
-Some of the value might need to be set locally using replacement blocks. A replacement block is an alphanumeric string surrounded by `{` and `}`. It could be parameter key, parameter value or even a part of the url.
+Some of the value might need to be set locally using replacement blocks. A replacement block is an alphanumeric string surrounded by `{` and `}`. It could be parameter value or even a part of the url.
 
-Make request based on the request instruction locally (on Android/iOS client). Then pass the response back to the server:
+Make request based on the request instruction locally (on Android/iOS/PC/Browser client). Then pass the response back to the server:
 
 ```
 POST services/ipgw/parse_response
-- (required) command: (i.e. connect|disconnect|disconnect_all|get_connections|disconnect_specifically)
+- (required) command: (i.e. connect|disconnect|disconnect_all|get_connections|disconnect_ip)
 - (required) status_code: (the HTTP status code of response)
-- (required) content: (the content of response body)
+- (required) body: (the content of response body)
 - (optional) step: ()
 ```
 
@@ -65,6 +65,7 @@ sample response payload: (get_connections)
   }
 }
 ```
+
 Or additional steps are required:
 ```json
 {
@@ -72,6 +73,7 @@ Or additional steps are required:
   "response": null
 }
 ```
+
 Sometimes there are some extra parameters: (i.e. login)
 ```json
 {
