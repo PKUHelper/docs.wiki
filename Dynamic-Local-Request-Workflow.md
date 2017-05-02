@@ -14,7 +14,7 @@ sample response payload: (connect)
 ```json
 {
   "url": "https://example.com/foo",
-  "method": "POST",
+  "method": "post",
   "headers": 
   {
     "Accept": "text/html",
